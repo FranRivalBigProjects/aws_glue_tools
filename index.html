@@ -1,109 +1,1164 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="PkLa_ViOo6FAHpvh8SacceMb95o9tePRdrqLNBz9X1M" />
+<meta name="robots" content="index, follow">
 
-    <!-- 🔐 Google Site Verification -->
-    <meta name="google-site-verification" content="PkLa_ViOo6FAHpvh8SacceMb95o9tePRdrqLNBz9X1M" />
+<title>AWS Glue Pricing Calculator – Free Glue Job Cost &amp; DPU Estimator</title>
 
-    <!-- SEO Potenciado -->
-    <title>AWS Glue Tools – ETL Cost Calculator & Job Duration Estimator</title>
+<meta name="description" content="Free AWS Glue pricing calculator. Estimate monthly costs for Glue ETL jobs, crawlers, Data Catalog, DataBrew, and interactive sessions. Calculate DPU-hours, compare Standard vs Flex execution, and get cost breakdowns by region. No login required.">
 
-    <meta name="description" content="Optimize AWS Glue ETL workflows with tools to estimate job costs and execution time. Improve data processing efficiency and reduce ETL expenses.">
+<meta name="keywords" content="aws glue pricing calculator, aws glue job cost calculator, glue cost calculator, aws glue pricing, aws glue calculator, glue dpu calculator, aws glue cost estimator, aws glue etl cost, glue job cost calculator, aws glue monthly cost">
 
-    <meta name="keywords" content="
-    aws glue cost calculator,
-    glue etl cost estimator,
-    aws glue job duration estimator,
-    etl job cost calculator aws,
-    aws data pipeline cost tool,
-    glue pricing calculator,
-    aws etl performance estimator,
-    glue job execution time calculator,
-    aws data processing cost estimator,
-    optimize aws glue costs,
-    glue dpu cost calculator,
-    aws etl workload estimator,
-    glue job performance analyzer
-    ">
+<link rel="canonical" href="https://franrivalbigprojects.github.io/aws-glue-tools/">
 
-    <meta name="author" content="AI Tools Suite">
+<meta property="og:title" content="AWS Glue Pricing Calculator – Glue Job Cost and DPU Estimator">
+<meta property="og:description" content="Calculate AWS Glue monthly costs for ETL jobs, crawlers, Data Catalog, and DataBrew. Standard vs Flex comparison. Free, no login.">
+<meta property="og:type" content="website">
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="AWS Glue Tools – ETL Cost & Performance Optimization">
-    <meta property="og:description" content="Estimate AWS Glue ETL costs and job execution time.">
-    <meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Estilos -->
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
-            background: #0f172a;
-            color: #e2e8f0;
-        }
-        h1 {
-            color: #38bdf8;
-        }
-        p {
-            max-width: 750px;
-            line-height: 1.6;
-        }
-        .tools {
-            margin-top: 30px;
-        }
-        .tool {
-            margin-bottom: 20px;
-            padding: 15px;
-            background: #1e293b;
-            border-radius: 10px;
-            transition: 0.2s;
-        }
-        .tool:hover {
-            background: #334155;
-        }
-        a {
-            text-decoration: none;
-            color: #22c55e;
-            font-weight: bold;
-            font-size: 18px;
-        }
-        small {
-            display: block;
-            margin-top: 5px;
-            color: #94a3b8;
-        }
-    </style>
+<style>
+:root {
+  --bg: #06080e;
+  --surface: #0a0d16;
+  --surface2: #0e121e;
+  --border: #111a28;
+  --border2: #182436;
+  --glue: #ff6b35;
+  --glue-dim: rgba(255,107,53,0.1);
+  --glue-dim2: rgba(255,107,53,0.05);
+  --green: #22c55e;
+  --green-dim: rgba(34,197,94,0.1);
+  --green-dim2: rgba(34,197,94,0.05);
+  --blue: #38bdf8;
+  --blue-dim: rgba(56,189,248,0.08);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167,139,250,0.08);
+  --yellow: #fbbf24;
+  --yellow-dim: rgba(251,191,36,0.08);
+  --red: #f87171;
+  --red-dim: rgba(248,113,113,0.08);
+  --text: #b8ccdf;
+  --text-muted: #3a5268;
+  --text-dim: #101f30;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Inter', sans-serif;
+  --r: 7px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 44px 44px;
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+}
+
+header {
+  border-bottom: 1px solid var(--border2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(6,8,14,0.96);
+  backdrop-filter: blur(12px);
+}
+
+.header-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.logo-pill {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--glue);
+  background: var(--glue-dim2);
+  border: 1px solid rgba(255,107,53,0.3);
+  border-radius: 3px;
+  padding: 3px 9px;
+}
+
+.logo-text {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.logo-text strong { color: var(--glue); font-weight: 500; }
+
+.wrapper {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* HERO */
+.hero {
+  padding: 44px 0 32px;
+  border-bottom: 1px solid var(--border2);
+  margin-bottom: 28px;
+}
+
+.hero-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--glue);
+  margin-bottom: 14px;
+  opacity: 0.8;
+}
+
+h1 {
+  font-size: clamp(21px, 3vw, 29px);
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h1 em { font-style: normal; color: var(--glue); }
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--text-muted);
+  max-width: 600px;
+  line-height: 1.75;
+  margin-bottom: 18px;
+}
+
+.hero-sub strong { color: var(--text); }
+
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.pill {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 3px;
+  border: 1px solid;
+}
+
+.pill-glue { color: var(--glue); background: var(--glue-dim2); border-color: rgba(255,107,53,0.3); }
+.pill-dim { color: var(--text-muted); border-color: var(--border2); }
+
+/* TOOL */
+.tool-shell {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.tool-topbar {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border2);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topbar-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.btn-sm {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid;
+  transition: opacity 0.15s;
+}
+
+.btn-sm:hover { opacity: 0.75; }
+.btn-glue { background: var(--glue-dim2); color: var(--glue); border-color: rgba(255,107,53,0.3); }
+.btn-ghost { background: transparent; color: var(--text-muted); border-color: var(--border2); }
+.btn-green { background: var(--green-dim2); color: var(--green); border-color: rgba(34,197,94,0.25); }
+
+/* TABS */
+.job-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border2);
+  background: var(--surface2);
+  padding: 0 4px;
+}
+
+.jtab {
+  padding: 10px 16px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.15s;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jtab.active { color: var(--glue); border-bottom-color: var(--glue); }
+.jtab:hover:not(.active) { color: var(--text); }
+
+.jtab-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.jpanel { display: none; padding: 20px; }
+.jpanel.active { display: block; }
+
+/* FORM GRID */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+
+.field-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.field-hint {
+  font-size: 11px;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  margin-top: -2px;
+}
+
+.glue-input, .glue-select {
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 9px 11px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text);
+  width: 100%;
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+}
+
+.glue-input:focus, .glue-select:focus {
+  outline: none;
+  border-color: rgba(255,107,53,0.35);
+}
+
+.glue-select option { background: #0e121e; }
+
+/* Execution type toggle */
+.exec-toggle {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.exec-btn {
+  flex: 1;
+  padding: 9px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 4px;
+  border: 1px solid var(--border2);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s;
+  color: var(--text-muted);
+  background: transparent;
+}
+
+.exec-btn.active {
+  border-color: var(--glue);
+  color: var(--glue);
+  background: var(--glue-dim2);
+}
+
+/* Calculate button */
+.calc-wrap {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border2);
+  background: var(--surface2);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn-calc {
+  padding: 10px 28px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--glue);
+  color: #000;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: opacity 0.15s, box-shadow 0.15s;
+  box-shadow: 0 0 18px rgba(255,107,53,0.22);
+}
+
+.btn-calc:hover { opacity: 0.87; box-shadow: 0 0 28px rgba(255,107,53,0.35); }
+
+/* RESULTS */
+#resultsWrap { display: none; }
+
+.results-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.res-card {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.res-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+
+.rc-glue::before { background: var(--glue); }
+.rc-blue::before { background: var(--blue); }
+.rc-green::before { background: var(--green); }
+.rc-purple::before { background: var(--purple); }
+
+.rc-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+
+.rc-val {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.rc-sub {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* Breakdown table */
+.breakdown {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.bt-head {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border2);
+  padding: 8px 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.bt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--border2);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.bt-row:last-child { border-bottom: none; }
+.bt-row:hover { background: rgba(255,107,53,0.02); }
+.bt-key { color: var(--text-muted); }
+.bt-val { color: var(--text); }
+.bt-total { color: var(--glue); font-size: 14px; font-weight: 600; }
+
+/* Flex savings */
+.flex-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-left: 3px solid var(--green);
+  border-radius: var(--r);
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.flex-card strong { color: var(--green); }
+
+/* Comparison table */
+.cmp-table {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.cmp-row {
+  display: grid;
+  grid-template-columns: 160px 1fr 1fr 1fr 1fr;
+  border-bottom: 1px solid var(--border2);
+}
+
+.cmp-row:last-child { border-bottom: none; }
+.cmp-row.cmp-head { background: var(--surface2); }
+
+.cmp-cell {
+  padding: 9px 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  border-right: 1px solid var(--border2);
+  display: flex;
+  align-items: center;
+}
+
+.cmp-cell:last-child { border-right: none; }
+.cmp-head .cmp-cell { color: var(--text-dim); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* DIVIDER */
+hr.divider { border: none; border-top: 1px solid var(--border2); margin: 50px 0; }
+
+.content-section { margin-bottom: 48px; }
+
+.section-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--glue);
+  opacity: 0.7;
+  margin-bottom: 8px;
+  display: block;
+}
+
+h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+}
+
+p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--surface2);
+  color: var(--glue);
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid var(--border2);
+}
+
+.dense-block {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  padding: 22px;
+  margin-top: 14px;
+}
+
+.dense-block p { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border2); }
+.dense-block p:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.dense-block strong { color: var(--text); }
+
+/* FAQ */
+.faq-list {
+  margin-top: 14px;
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+
+.faq-item { border-bottom: 1px solid var(--border2); }
+.faq-item:last-child { border-bottom: none; }
+
+.faq-q {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: none;
+  padding: 13px 18px;
+  font-size: 14px;
+  color: var(--text);
+  font-family: var(--sans);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  transition: background 0.15s;
+  font-weight: 500;
+}
+
+.faq-q:hover { background: var(--glue-dim2); }
+.faq-arrow { font-family: var(--mono); font-size: 11px; color: var(--text-dim); transition: transform 0.2s; flex-shrink: 0; }
+.faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+.faq-a {
+  display: none;
+  padding: 0 18px 13px;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.75;
+  border-top: 1px solid var(--border2);
+  background: var(--bg);
+}
+
+.faq-item.open .faq-a { display: block; }
+
+.other-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.otl {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  padding: 11px 14px;
+  text-decoration: none;
+  display: block;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.otl:hover { border-color: rgba(255,107,53,0.3); background: var(--glue-dim2); }
+.otl-eye { font-family: var(--mono); font-size: 9px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 4px; }
+.otl-name { font-family: var(--mono); font-size: 12px; color: var(--glue); font-weight: 500; }
+
+footer { border-top: 1px solid var(--border2); padding: 20px 0; position: relative; z-index: 1; }
+
+.footer-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+footer p { font-family: var(--mono); font-size: 11px; color: var(--text-dim); margin: 0; }
+
+@media (max-width: 680px) {
+  .form-grid { grid-template-columns: 1fr 1fr; }
+  .results-cards { grid-template-columns: 1fr 1fr; }
+  .cmp-row { grid-template-columns: 100px repeat(4, 1fr); font-size: 10px; }
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AWS Glue Pricing Calculator",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free AWS Glue pricing calculator. Estimate monthly costs for Glue ETL jobs, crawlers, Data Catalog, DataBrew, and interactive sessions. Calculates DPU-hours, compares Standard vs Flex execution pricing, and provides cost breakdowns by component and region.",
+  "featureList": "Glue ETL job cost, crawler cost, Data Catalog cost, DataBrew cost, DPU-hour calculation, Standard vs Flex comparison, region pricing, free tier support"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does AWS Glue pricing work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AWS Glue pricing is based on DPU-hours (Data Processing Unit hours) with per-second billing. One DPU provides 4 vCPUs and 16 GB of memory. ETL jobs are charged per DPU-hour at approximately $0.44/DPU-hour for Standard execution. Flex execution (for non-time-sensitive workloads) is approximately $0.29/DPU-hour. Additional charges apply for crawlers ($0.44/DPU-hour), Data Catalog (first 1M objects free), DataBrew (per node-hour), and interactive sessions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a DPU in AWS Glue?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A DPU (Data Processing Unit) is a relative measure of processing power used by AWS Glue. One DPU provides 4 vCPUs and 16 GB of memory. Glue ETL jobs have a minimum of 2 DPUs. The number of DPUs required depends on the size of your data, the complexity of your transformations, and parallelism requirements. You can configure G.1X workers (1 DPU each) or G.2X workers (2 DPUs each) for jobs that need more memory per worker."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Glue Standard and Flex execution?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Standard execution runs jobs on dedicated capacity with consistent performance and is best for time-sensitive workloads. Flex execution uses spare AWS capacity at a lower price (approximately 34% cheaper) but may have variable startup times and is best for non-urgent batch jobs like overnight ETL runs. Flex execution is not available for streaming jobs or interactive sessions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is AWS Glue pricing for a typical ETL job?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a typical ETL job: a Glue job using 10 DPUs running for 30 minutes costs approximately $0.44/DPU-hour * 10 DPUs * 0.5 hours = $2.20 per run. Running daily: ~$66/month. With Flex execution: ~$0.29 * 10 * 0.5 = $1.45/run, saving ~$23/month. Adding a crawler (2 DPUs, 5 min/day): ~$0.30/month. Data Catalog: first 1M objects free. Always check AWS pricing pages for current rates as they are updated periodically."
+      }
+    }
+  ]
+}
+</script>
+
 </head>
+
 <body>
 
-    <h1>AWS Glue Tools</h1>
+<header>
+  <div class="header-inner">
+    <span class="logo-pill">GLUE</span>
+    <span class="logo-text"><strong>aws-glue</strong>-pricing-calculator</span>
+  </div>
+</header>
 
-    <p>
-        Optimize your AWS Glue ETL workflows with advanced tools designed for data engineers,
-        analysts, and cloud architects. Estimate job costs, analyze execution time, and improve
-        performance for large-scale data processing pipelines.
+<div class="wrapper">
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <p class="hero-tag">// Free AWS Data Tool</p>
+    <h1><em>AWS Glue</em> Pricing Calculator<br>ETL Job Cost &amp; DPU Estimator</h1>
+    <p class="hero-sub">
+      Estimate monthly AWS Glue costs for <strong>ETL jobs, crawlers, Data Catalog, and DataBrew</strong>. Calculate DPU-hours, compare Standard vs Flex execution, and get full cost breakdowns.
     </p>
-
-    <p>
-        These tools help reduce ETL costs, optimize Glue job performance, and improve data pipeline
-        efficiency. Ideal for big data processing, data lakes, and serverless ETL architectures.
-    </p>
-
-    <div class="tools">
-
-        <div class="tool">
-            <a href="etl_cost_calculator/">ETL Cost Calculator</a>
-            <small>Estimate AWS Glue costs based on DPU usage and job duration.</small>
-        </div>
-
-        <div class="tool">
-            <a href="job_duration_estimator/">Job Duration Estimator</a>
-            <small>Analyze and estimate execution time for AWS Glue ETL jobs.</small>
-        </div>
-
+    <div class="pill-row">
+      <span class="pill pill-glue">ETL Jobs</span>
+      <span class="pill pill-glue">Crawlers</span>
+      <span class="pill pill-dim">Data Catalog</span>
+      <span class="pill pill-dim">DataBrew</span>
+      <span class="pill pill-dim">Standard vs Flex</span>
+      <span class="pill pill-dim">Free &middot; No login</span>
     </div>
+  </section>
+
+  <!-- TOOL -->
+
+  <div class="tool-shell">
+    <div class="tool-topbar">
+      <span class="topbar-label">// AWS Glue Cost Calculator</span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-sm btn-green" onclick="loadSample()">Load Sample</button>
+        <button class="btn-sm btn-ghost" onclick="resetCalc()">Reset</button>
+      </div>
+    </div>
+
+
+<!-- Region selector always visible -->
+<div style="padding:14px 20px 0;display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;border-bottom:1px solid var(--border2);padding-bottom:14px;">
+  <div class="field" style="min-width:200px;">
+    <label class="field-label">AWS Region</label>
+    <select class="glue-select" id="regionSelect">
+      <option value="use1">US East (N. Virginia)</option>
+      <option value="usw2">US West (Oregon)</option>
+      <option value="euw1">EU West (Ireland)</option>
+      <option value="apse1">AP Southeast (Singapore)</option>
+      <option value="apne1">AP Northeast (Tokyo)</option>
+    </select>
+  </div>
+  <div class="field" style="min-width:160px;">
+    <label class="field-label">Execution Type</label>
+    <select class="glue-select" id="execType">
+      <option value="standard">Standard</option>
+      <option value="flex">Flex (save ~34%)</option>
+    </select>
+  </div>
+</div>
+
+<!-- Component tabs -->
+<div class="job-tabs">
+  <button class="jtab active" id="jtab-etl" onclick="switchJtab('etl')">
+    <span class="jtab-dot"></span>ETL Jobs
+  </button>
+  <button class="jtab" id="jtab-crawler" onclick="switchJtab('crawler')">
+    <span class="jtab-dot"></span>Crawlers
+  </button>
+  <button class="jtab" id="jtab-catalog" onclick="switchJtab('catalog')">
+    <span class="jtab-dot"></span>Data Catalog
+  </button>
+  <button class="jtab" id="jtab-databrew" onclick="switchJtab('databrew')">
+    <span class="jtab-dot"></span>DataBrew
+  </button>
+</div>
+
+<!-- ETL Jobs -->
+<div class="jpanel active" id="jpanel-etl">
+  <div class="form-grid">
+    <div class="field">
+      <label class="field-label">Number of DPUs</label>
+      <p class="field-hint">Min 2 DPUs per job</p>
+      <input class="glue-input" type="number" id="etl-dpus" placeholder="10" min="2">
+    </div>
+    <div class="field">
+      <label class="field-label">Job duration (minutes)</label>
+      <p class="field-hint">Average run time</p>
+      <input class="glue-input" type="number" id="etl-duration" placeholder="30" min="1">
+    </div>
+    <div class="field">
+      <label class="field-label">Runs per day</label>
+      <p class="field-hint">Daily executions</p>
+      <input class="glue-input" type="number" id="etl-runs" placeholder="2" min="1">
+    </div>
+    <div class="field">
+      <label class="field-label">Worker type</label>
+      <p class="field-hint">Memory per worker</p>
+      <select class="glue-select" id="etl-worker">
+        <option value="1">G.1X (4 vCPU, 16 GB)</option>
+        <option value="2">G.2X (8 vCPU, 32 GB)</option>
+        <option value="0.25">G.025X (2 vCPU, 4 GB)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="field-label">Job type</label>
+      <p class="field-hint">Spark or Python Shell</p>
+      <select class="glue-select" id="etl-type">
+        <option value="spark">Spark ETL</option>
+        <option value="python">Python Shell (0.0625 DPU)</option>
+        <option value="ray">Ray (1 DPU min)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="field-label">Working days/month</label>
+      <p class="field-hint">Business days or all 30</p>
+      <input class="glue-input" type="number" id="etl-days" placeholder="30" min="1" max="31">
+    </div>
+  </div>
+</div>
+
+<!-- Crawlers -->
+<div class="jpanel" id="jpanel-crawler">
+  <div class="form-grid">
+    <div class="field">
+      <label class="field-label">Crawler DPUs</label>
+      <p class="field-hint">Min 2 DPUs</p>
+      <input class="glue-input" type="number" id="cr-dpus" placeholder="2" min="2">
+    </div>
+    <div class="field">
+      <label class="field-label">Duration (minutes)</label>
+      <p class="field-hint">Avg crawl time</p>
+      <input class="glue-input" type="number" id="cr-duration" placeholder="10" min="1">
+    </div>
+    <div class="field">
+      <label class="field-label">Runs per day</label>
+      <p class="field-hint">Daily crawl frequency</p>
+      <input class="glue-input" type="number" id="cr-runs" placeholder="1" min="1">
+    </div>
+  </div>
+</div>
+
+<!-- Data Catalog -->
+<div class="jpanel" id="jpanel-catalog">
+  <div class="form-grid">
+    <div class="field">
+      <label class="field-label">Stored objects (millions)</label>
+      <p class="field-hint">First 1M free</p>
+      <input class="glue-input" type="number" id="cat-objects" placeholder="2" min="0" step="0.1">
+    </div>
+    <div class="field">
+      <label class="field-label">Requests (millions/month)</label>
+      <p class="field-hint">First 1M free</p>
+      <input class="glue-input" type="number" id="cat-requests" placeholder="5" min="0" step="0.1">
+    </div>
+    <div class="field">
+      <label class="field-label">Data Quality rules</label>
+      <p class="field-hint">Rule evaluations/month</p>
+      <input class="glue-input" type="number" id="cat-dq-rules" placeholder="0" min="0">
+    </div>
+  </div>
+</div>
+
+<!-- DataBrew -->
+<div class="jpanel" id="jpanel-databrew">
+  <div class="form-grid">
+    <div class="field">
+      <label class="field-label">Node-hours/month</label>
+      <p class="field-hint">Interactive sessions</p>
+      <input class="glue-input" type="number" id="db-interactive" placeholder="10" min="0">
+    </div>
+    <div class="field">
+      <label class="field-label">Job node-hours/month</label>
+      <p class="field-hint">DataBrew job runs</p>
+      <input class="glue-input" type="number" id="db-jobs" placeholder="20" min="0">
+    </div>
+  </div>
+</div>
+
+<div class="calc-wrap">
+  <button class="btn-calc" onclick="calcGlue()">Calculate Glue Cost</button>
+  <span style="font-family:var(--mono);font-size:11px;color:var(--text-dim);">Fill in the tabs above for each component you use</span>
+</div>
+
+
+  </div>
+
+  <!-- RESULTS -->
+
+  <div id="resultsWrap">
+    <div class="results-cards" id="resultsCards"></div>
+    <div class="breakdown" id="breakdownTable"></div>
+    <div class="flex-card" id="flexCard" style="display:none;"></div>
+    <div class="cmp-table" id="cmpTable"></div>
+  </div>
+
+  <hr class="divider">
+
+  <section class="content-section">
+    <span class="section-eyebrow">// DPU explained</span>
+    <h3>How AWS Glue DPU Pricing Works</h3>
+    <p>AWS Glue charges per <strong>DPU-hour</strong> — one DPU (Data Processing Unit) provides 4 vCPUs and 16 GB of memory. Billing is per-second with a 1-minute minimum. The formula is simple: <code>cost = DPUs × (duration in hours) × DPU-hour rate</code>.</p>
+    <p>Choosing the right number of DPUs involves trade-offs: more DPUs reduce job duration proportionally (for parallelizable workloads) but increase per-minute cost. For a fixed amount of work, total cost is approximately constant regardless of DPU count — more DPUs finish faster at the same price. The exception is the minimum billing duration — very short jobs with many DPUs can cost more due to the 1-minute minimum.</p>
+  </section>
+
+  <hr class="divider">
+
+  <section class="content-section">
+    <span class="section-eyebrow">// Cost optimization</span>
+    <h3>How to Reduce AWS Glue ETL Costs</h3>
+    <div class="dense-block">
+      <p><strong>Use Flex execution for non-time-sensitive jobs</strong><br>
+      Flex execution uses spare AWS capacity at approximately 34% lower cost than Standard. Ideal for nightly batch jobs, weekend data loads, or any workload where a delay of minutes to an hour is acceptable. Flex is not available for streaming jobs or interactive sessions. Switch existing Standard jobs to Flex in the Glue job configuration.</p>
+
+
+  <p><strong>Right-size DPU allocation</strong><br>
+  Overprovisioning DPUs is a common cost driver. Monitor CloudWatch metrics <code>glue.driver.jvm.heap.usage</code> and job run duration. If a job consistently uses less than 50% of allocated memory, reduce DPU count. For Python Shell jobs, you can use as little as 0.0625 DPUs — ideal for lightweight transformation or metadata operations.</p>
+
+  <p><strong>Optimize job code to reduce duration</strong><br>
+  Glue charges by the second. Reducing a 40-minute job to 20 minutes cuts cost in half. Key optimizations: use columnar formats (Parquet, ORC) instead of CSV, enable pushdown predicates to filter data at the source, use bookmark to only process new data rather than full table scans, and partition your data by date or key to reduce scan volume.</p>
+
+  <p><strong>Use crawlers efficiently</strong><br>
+  Crawlers are charged at the same DPU-hour rate as ETL jobs. Instead of running crawlers continuously, schedule them infrequently or trigger them via S3 events. For known schemas, skip crawlers and define the schema directly in the Data Catalog — this eliminates crawler cost entirely for stable data sources.</p>
+</div>
+
+
+  </section>
+
+  <hr class="divider">
+
+  <section class="content-section">
+    <span class="section-eyebrow">// FAQ</span>
+    <h3>Frequently Asked Questions — AWS Glue Pricing</h3>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How does AWS Glue pricing work?<span class="faq-arrow">&#9660;</span></button>
+        <div class="faq-a">AWS Glue charges per DPU-hour with per-second billing. ETL jobs: ~$0.44/DPU-hour (Standard), ~$0.29/DPU-hour (Flex). Crawlers: same rate as ETL jobs. Data Catalog: first 1M objects and 1M requests free, then $1/100K objects/month and $1/million requests. DataBrew: ~$1.00/node-hour for interactive sessions, ~$0.48/node-hour for jobs.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What is AWS Glue cost for a typical ETL job?<span class="faq-arrow">&#9660;</span></button>
+        <div class="faq-a">A Glue job with 10 DPUs running for 30 minutes costs 10 × 0.5 hours × $0.44 = $2.20/run. Running twice daily for 30 days = $132/month. Using Flex execution: $1.45/run, $87/month. Adding a crawler (2 DPUs, 5 min/day): ~$0.30/month additional. Data Catalog (under 1M objects): free tier covers most small workloads.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Is there an AWS Glue free tier?<span class="faq-arrow">&#9660;</span></button>
+        <div class="faq-a">Yes. AWS Glue free tier includes: 1 million Data Catalog objects free per month, 1 million Data Catalog requests free per month, and AWS Glue Studio has some free interactive usage. ETL jobs and crawlers are NOT covered by the free tier — they are charged from the first DPU-second. The free tier resets monthly and applies to the Data Catalog storage component only.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What is the difference between Standard and Flex Glue execution?<span class="faq-arrow">&#9660;</span></button>
+        <div class="faq-a">Standard execution uses dedicated capacity with consistent startup times and is billed at the full rate. Flex execution uses spare AWS capacity at ~34% lower price but may have variable startup delays (typically under an hour). Use Flex for overnight batch jobs, data lake maintenance, and any non-time-sensitive workload. Flex is unavailable for streaming jobs, interactive sessions, and DataBrew.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How is AWS Glue billed — per minute or per second?<span class="faq-arrow">&#9660;</span></button>
+        <div class="faq-a">AWS Glue bills per second with a 1-minute minimum per job run. If your job runs for 90 seconds, you are billed for 90 seconds. If it runs for 45 seconds, you are billed for 60 seconds (1-minute minimum). This per-second billing replaced the previous 10-minute rounding that made very short jobs expensive.</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section class="content-section">
+    <span class="section-eyebrow">// More tools</span>
+    <h3>Other Tools</h3>
+    <div class="other-tools">
+      <a href="etl_cost_calculator/" class="otl">
+        <p class="otl-eye">etl //</p>
+        <span class="otl-name">ETL Cost Calculator</span>
+      </a>
+      <a href="job_duration_estimator/" class="otl">
+        <p class="otl-eye">duration //</p>
+        <span class="otl-name">Job Duration Estimator</span>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <p>aws-glue-pricing-calculator &middot; free &middot; no login &middot; github pages</p>
+    <p>dpu &middot; etl jobs &middot; crawlers &middot; data catalog &middot; databrew &middot; flex</p>
+  </div>
+</footer>
+
+<script>
+// ─── PRICING ───
+var P = {
+  use1:  { etl: 0.44, flex: 0.29, crawler: 0.44, cat_obj: 1.0,  cat_req: 1.0,  dq: 1.0,  db_int: 1.00, db_job: 0.48 },
+  usw2:  { etl: 0.44, flex: 0.29, crawler: 0.44, cat_obj: 1.0,  cat_req: 1.0,  dq: 1.0,  db_int: 1.00, db_job: 0.48 },
+  euw1:  { etl: 0.48, flex: 0.32, crawler: 0.48, cat_obj: 1.1,  cat_req: 1.1,  dq: 1.1,  db_int: 1.10, db_job: 0.53 },
+  apse1: { etl: 0.52, flex: 0.34, crawler: 0.52, cat_obj: 1.2,  cat_req: 1.2,  dq: 1.2,  db_int: 1.20, db_job: 0.58 },
+  apne1: { etl: 0.52, flex: 0.34, crawler: 0.52, cat_obj: 1.2,  cat_req: 1.2,  dq: 1.2,  db_int: 1.20, db_job: 0.58 }
+};
+
+function getP() { return P[document.getElementById('regionSelect').value] || P.use1; }
+function isStandard() { return document.getElementById('execType').value === 'standard'; }
+
+function fmt(n) { return '$' + n.toFixed(2); }
+function fmtK(n) { return n >= 1000 ? (n/1000).toFixed(1) + 'K' : n.toFixed(0); }
+
+function switchJtab(id) {
+  document.querySelectorAll('.jtab').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelectorAll('.jpanel').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById('jtab-' + id).classList.add('active');
+  document.getElementById('jpanel-' + id).classList.add('active');
+}
+
+function calcGlue() {
+  var p = getP();
+  var std = isStandard();
+  var region = document.getElementById('regionSelect').value;
+
+  // ETL Jobs
+  var dpus = parseFloat(document.getElementById('etl-dpus').value) || 0;
+  var dur  = parseFloat(document.getElementById('etl-duration').value) || 0;
+  var runs = parseFloat(document.getElementById('etl-runs').value) || 0;
+  var days = parseFloat(document.getElementById('etl-days').value) || 30;
+  var workerMult = parseFloat(document.getElementById('etl-worker').value) || 1;
+  var jobType = document.getElementById('etl-type').value;
+
+  var effectiveDPUs = jobType === 'python' ? 0.0625 : (dpus * workerMult);
+  var durHours = Math.max(1/60, dur / 60);
+  var etlRate = std ? p.etl : p.flex;
+  var etlCostPerRun = effectiveDPUs * durHours * etlRate;
+  var etlMonthly = etlCostPerRun * runs * days;
+  var dpuHoursPerMonth = effectiveDPUs * durHours * runs * days;
+
+  // Crawlers
+  var crDpus = parseFloat(document.getElementById('cr-dpus').value) || 0;
+  var crDur  = parseFloat(document.getElementById('cr-duration').value) || 0;
+  var crRuns = parseFloat(document.getElementById('cr-runs').value) || 0;
+  var crDurHours = Math.max(1/60, crDur / 60);
+  var crawlerMonthly = crDpus * crDurHours * p.crawler * crRuns * 30;
+
+  // Data Catalog
+  var catObjects = parseFloat(document.getElementById('cat-objects').value) || 0;
+  var catReqs    = parseFloat(document.getElementById('cat-requests').value) || 0;
+  var dqRules    = parseFloat(document.getElementById('cat-dq-rules').value) || 0;
+  var catObjBillable = Math.max(0, catObjects - 1);
+  var catReqBillable = Math.max(0, catReqs - 1);
+  var catMonthly = (catObjBillable * p.cat_obj) + (catReqBillable * p.cat_req) + (dqRules * p.dq / 100000);
+
+  // DataBrew
+  var dbInt = parseFloat(document.getElementById('db-interactive').value) || 0;
+  var dbJob = parseFloat(document.getElementById('db-jobs').value) || 0;
+  var dbMonthly = (dbInt * p.db_int) + (dbJob * p.db_job);
+
+  var total = etlMonthly + crawlerMonthly + catMonthly + dbMonthly;
+  var annual = total * 12;
+
+  // Flex savings
+  var flexSavings = 0;
+  if (std && dpus > 0 && dur > 0) {
+    var flexCost = effectiveDPUs * durHours * p.flex * runs * days;
+    flexSavings = etlMonthly - flexCost;
+  }
+
+  // Result cards
+  var cards = document.getElementById('resultsCards');
+  cards.innerHTML = '';
+
+  function makeCard(cls, label, val, sub) {
+    var c = document.createElement('div'); c.className = 'res-card rc-' + cls;
+    var l = document.createElement('div'); l.className = 'rc-label'; l.textContent = label;
+    var v = document.createElement('div'); v.className = 'rc-val';
+    v.style.color = cls === 'glue' ? 'var(--glue)' : cls === 'blue' ? 'var(--blue)' : cls === 'green' ? 'var(--green)' : 'var(--purple)';
+    v.textContent = val;
+    var s = document.createElement('div'); s.className = 'rc-sub'; s.textContent = sub;
+    c.appendChild(l); c.appendChild(v); c.appendChild(s);
+    return c;
+  }
+
+  cards.appendChild(makeCard('glue',   'Monthly Total',    fmt(total),       (std ? 'Standard' : 'Flex') + ' execution'));
+  cards.appendChild(makeCard('blue',   'Annual Estimate',  fmt(annual),      'x12 months'));
+  cards.appendChild(makeCard('green',  'ETL Job Cost',     fmt(etlMonthly),  fmtK(Math.round(dpuHoursPerMonth)) + ' DPU-hours/mo'));
+  cards.appendChild(makeCard('purple', 'Infrastructure',   fmt(crawlerMonthly + catMonthly + dbMonthly), 'Crawlers + Catalog + Brew'));
+
+  // Breakdown
+  var bt = document.getElementById('breakdownTable');
+  bt.innerHTML = '';
+  var bHead = document.createElement('div'); bHead.className = 'bt-head'; bHead.textContent = 'Cost Breakdown';
+  bt.appendChild(bHead);
+
+  function bRow(key, val, bold) {
+    var row = document.createElement('div'); row.className = 'bt-row';
+    var k = document.createElement('span'); k.className = 'bt-key'; k.textContent = key;
+    var v = document.createElement('span'); v.className = bold ? 'bt-total' : 'bt-val'; v.textContent = val;
+    row.appendChild(k); row.appendChild(v); bt.appendChild(row);
+  }
+
+  if (etlMonthly > 0) {
+    bRow('ETL Jobs (' + (dpus || 0) + ' DPUs × ' + (dur || 0) + 'min × ' + (runs || 0) + '/day × ' + days + ' days)', fmt(etlMonthly));
+    bRow('  DPU rate (' + (std ? 'Standard' : 'Flex') + ')', fmt(etlRate) + '/DPU-hr');
+    bRow('  DPU-hours/month', fmtK(Math.round(dpuHoursPerMonth)));
+  }
+  if (crawlerMonthly > 0) bRow('Crawlers (' + (crDpus||0) + ' DPUs × ' + (crDur||0) + 'min × ' + (crRuns||0) + '/day)', fmt(crawlerMonthly));
+  if (catMonthly > 0) bRow('Data Catalog (objects + requests)', fmt(catMonthly));
+  if (dbMonthly > 0) bRow('DataBrew (interactive + jobs)', fmt(dbMonthly));
+  bRow('Monthly total', fmt(total), true);
+  bRow('Annual total', fmt(annual));
+
+  // Flex savings card
+  var fc = document.getElementById('flexCard');
+  if (std && flexSavings > 0.01) {
+    fc.style.display = 'block';
+    fc.innerHTML = '';
+    var fs = document.createElement('span');
+    fs.innerHTML = '<strong>Flex Execution Savings:</strong> Switch your ETL jobs to Flex execution to save approximately <strong>' + fmt(flexSavings) + '/month</strong> (' + fmt(flexSavings * 12) + '/year). Best for non-time-sensitive batch jobs. Not available for streaming or interactive sessions.';
+    fc.appendChild(fs);
+  } else {
+    fc.style.display = 'none';
+  }
+
+  // Comparison table: Standard vs Flex
+  var cmp = document.getElementById('cmpTable');
+  cmp.innerHTML = '';
+
+  var hRow = document.createElement('div'); hRow.className = 'cmp-row cmp-head';
+  ['Component', 'Rate', 'Standard/mo', 'Flex/mo', 'Savings'].forEach(function(h) {
+    var c = document.createElement('div'); c.className = 'cmp-cell'; c.textContent = h; hRow.appendChild(c);
+  });
+  cmp.appendChild(hRow);
+
+  var rows = [
+    ['ETL Jobs', fmt(p.etl) + '/DPU-hr', fmt(etlMonthly), fmt(etlMonthly * (p.flex / p.etl)), fmt(etlMonthly - etlMonthly * (p.flex / p.etl))],
+    ['Crawlers', fmt(p.crawler) + '/DPU-hr', fmt(crawlerMonthly), 'N/A', '-'],
+    ['Data Catalog', 'Per object/req', fmt(catMonthly), fmt(catMonthly), '$0'],
+    ['DataBrew', fmt(p.db_int) + '/node-hr', fmt(dbMonthly), 'N/A', '-'],
+    ['TOTAL', '', fmt(total), fmt(etlMonthly * (p.flex / p.etl) + crawlerMonthly + catMonthly + dbMonthly), fmt(flexSavings)]
+  ];
+
+  rows.forEach(function(r) {
+    var row = document.createElement('div'); row.className = 'cmp-row';
+    r.forEach(function(v) {
+      var c = document.createElement('div'); c.className = 'cmp-cell'; c.textContent = v; row.appendChild(c);
+    });
+    cmp.appendChild(row);
+  });
+
+  document.getElementById('resultsWrap').style.display = 'block';
+  document.getElementById('resultsWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function loadSample() {
+  document.getElementById('etl-dpus').value = '10';
+  document.getElementById('etl-duration').value = '30';
+  document.getElementById('etl-runs').value = '2';
+  document.getElementById('etl-days').value = '30';
+  document.getElementById('etl-worker').value = '1';
+  document.getElementById('etl-type').value = 'spark';
+  document.getElementById('cr-dpus').value = '2';
+  document.getElementById('cr-duration').value = '10';
+  document.getElementById('cr-runs').value = '1';
+  document.getElementById('cat-objects').value = '2';
+  document.getElementById('cat-requests').value = '3';
+  document.getElementById('cat-dq-rules').value = '0';
+  document.getElementById('db-interactive').value = '5';
+  document.getElementById('db-jobs').value = '10';
+  setTimeout(calcGlue, 50);
+}
+
+function resetCalc() {
+  ['etl-dpus','etl-duration','etl-runs','etl-days','cr-dpus','cr-duration','cr-runs',
+   'cat-objects','cat-requests','cat-dq-rules','db-interactive','db-jobs'].forEach(function(id) {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('resultsWrap').style.display = 'none';
+}
+
+function toggleFaq(btn) {
+  btn.parentElement.classList.toggle('open');
+}
+</script>
 
 </body>
 </html>
